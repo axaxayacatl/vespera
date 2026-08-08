@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#020706">
+<title>vespera // the living archive</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Cinzel:wght@400;500;600&display=swap');
+
+:root{
+  --void:#020706;
+  --deep:#06100e;
+  --green:#72f5d1;
+  --blue:#67c8e7;
+  --violet:#9d82e8;
+  --rose:#df8cbd;
+  --bone:#dbe4db;
+  --muted:#71857c;
+  --line:#1b3931;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html{
+  width:100%;
+  min-width:100%;
+  background:var(--void);
+  scroll-behavior:smooth;
+}
+
+body{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  background:
+    radial-gradient(circle at 50% 10%,#102c25 0,#06110f 30%,#020706 75%);
+  color:var(--bone);
+  font-family:"IBM Plex Mono",monospace;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+  opacity:.15;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgba(114,245,209,.035) 4px
+    );
+}
+
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:99;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 42%,
+      rgba(0,0,0,.7)
+    );
+}
+
+/* MOBILE APP SHELL */
+
+#app{
+  width:100%;
+  max-width:540px;
+  min-height:100vh;
+  margin:0 auto;
+  position:relative;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5,17,14,.35),
+      rgba(2,7,6,.9)
+    );
+}
+
+.app-top{
+  position:fixed;
+  z-index:80;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:540px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 15px;
+  border-bottom:1px solid rgba(114,245,209,.12);
+  background:rgba(2,7,6,.86);
+  backdrop-filter:blur(12px);
+}
+
+.app-logo{
+  font-family:"Cinzel",serif;
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.app-status{
+  font-size:7px;
+  letter-spacing:2px;
+  color:var(--green);
+}
+
+.app-bottom{
+  position:fixed;
+  z-index:80;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:540px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  border-top:1px solid rgba(114,245,209,.12);
+  background:rgba(2,7,6,.9);
+  backdrop-filter:blur(14px);
+}
+
+.nav-button{
+  width:25%;
+  height:100%;
+  border:0;
+  background:transparent;
+  color:#536a61;
+  font:7px "IBM Plex Mono";
+  letter-spacing:2px;
+}
+
+.nav-button.active{
+  color:var(--green);
+}
+
+main{
+  width:100%;
+  padding-bottom:65px;
+}
+
+/* HOME */
+
+.hero{
+  min-height:100svh;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 25px;
+  border-bottom:1px solid var(--line);
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  opacity:.55;
+  background-image:
+    radial-gradient(circle,#72f5d1 0 1px,transparent 2px),
+    radial-gradient(circle,#67c8e7 0 1px,transparent 2px),
+    radial-gradient(circle,#9d82e8 0 1px,transparent 2px);
+  background-size:150px 180px,220px 270px,310px 320px;
+}
+
+.orbit{
+  position:absolute;
+  width:130vw;
+  height:130vw;
+  max-width:none;
+  border:1px solid rgba(114,245,209,.13);
+  border-radius:50%;
+  transform:rotate(-25deg);
+}
+
+.orbit:nth-child(2){
+  width:85vw;
+  height:150vw;
+  border-color:rgba(157,130,232,.1);
+}
+
+.orbit:nth-child(3){
+  width:155vw;
+  height:70vw;
+  border-color:rgba(223,140,189,.08);
+}
+
+.hero-content{
+  position:relative;
+  z-index:3;
+  width:100%;
+}
+
+.eyebrow{
+  font-size:7px;
+  letter-spacing:5px;
+  color:var(--green);
+  margin-bottom:28px;
+}
+
+h1{
+  margin:0;
+  font-family:"Cinzel",serif;
+  font-size:clamp(40px,14vw,72px);
+  font-weight:400;
+  letter-spacing:.07em;
+  line-height:.9;
+  text-shadow:0 0 40px rgba(114,245,209,.12);
+}
+
+.hero-copy{
+  margin:35px auto 0;
+  max-width:360px;
+  color:var(--muted);
+  font-size:9px;
+  line-height:2;
+}
+
+.enter{
+  margin-top:35px;
+  padding:15px 22px;
+  border:1px solid #315c50;
+  background:#05100e;
+  color:var(--green);
+  font:8px "IBM Plex Mono";
+  letter-spacing:3px;
+}
+
+/* SECTIONS */
+
+.section{
+  width:100%;
+  padding:90px 17px;
+}
+
+.section-index{
+  color:var(--green);
+  font-size:7px;
+  letter-spacing:4px;
+  margin-bottom:17px;
+}
+
+h2{
+  font-family:"Cinzel",serif;
+  font-weight:400;
+  font-size:clamp(28px,9vw,48px);
+  line-height:1;
+  letter-spacing:.04em;
+  margin:0 0 27px;
+}
+
+.intro{
+  color:#84988e;
+  font-size:9px;
+  line-height:2.1;
+}
+
+/* CHARACTERS */
+
+.character-list{
+  margin-top:55px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.character{
+  width:100%;
+  min-height:590px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#050c0b;
+}
+
+.character-name{
+  position:absolute;
+  top:22px;
+  left:21px;
+  z-index:10;
+  font-family:"Cinzel",serif;
+  font-size:24px;
+  letter-spacing:.06em;
+}
+
+.character-role{
+  position:absolute;
+  top:57px;
+  left:22px;
+  z-index:10;
+  color:var(--green);
+  font-size:7px;
+  letter-spacing:3px;
+}
+
+.character-copy{
+  position:absolute;
+  z-index:10;
+  left:21px;
+  right:21px;
+  bottom:22px;
+  color:#71857c;
+  font-size:8px;
+  line-height:2;
+}
+
+.character-copy strong{
+  color:#c8d6cd;
+  font-weight:400;
+}
+
+/* SELENE */
+
+.selene{
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(114,245,209,.17),
+      transparent 32%
+    ),
+    linear-gradient(140deg,#091d18,#030807 70%);
+}
+
+.selene-body{
+  position:absolute;
+  left:50%;
+  top:45%;
+  width:120px;
+  height:390px;
+  transform:translate(-50%,-50%);
+}
+
+.selene-body:before{
+  content:"";
+  position:absolute;
+  left:20px;
+  top:0;
+  width:80px;
+  height:110px;
+  background:#0c1714;
+  border:1px solid #55776a;
+  clip-path:polygon(
+    50% 0,
+    82% 20%,
+    100% 60%,
+    74% 100%,
+    26% 100%,
+    0 60%,
+    18% 20%
+  );
+}
+
+.selene-body:after{
+  content:"";
+  position:absolute;
+  left:39px;
+  top:105px;
+  width:42px;
+  height:285px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 15%,
+      #10251f 16% 84%,
+      transparent 85%
+    );
+  border-left:1px solid #3f6659;
+  border-right:1px solid #3f6659;
+  clip-path:polygon(
+    30% 0,
+    70% 0,
+    100% 30%,
+    82% 100%,
+    18% 100%,
+    0 30%
+  );
+}
+
+.ribbons{
+  position:absolute;
+  left:50%;
+  top:90px;
+  width:280px;
+  height:390px;
+  transform:translateX(-50%);
+}
+
+.ribbon{
+  position:absolute;
+  width:2px;
+  height:380px;
+  background:linear-gradient(
+    to bottom,
+    var(--green),
+    rgba(114,245,209,.02)
+  );
+  box-shadow:0 0 13px rgba(114,245,209,.3);
+  transform-origin:top;
+}
+
+.ribbon:nth-child(1){left:10%;transform:rotate(14deg)}
+.ribbon:nth-child(2){left:30%;transform:rotate(5deg)}
+.ribbon:nth-child(3){left:50%}
+.ribbon:nth-child(4){left:70%;transform:rotate(-5deg)}
+.ribbon:nth-child(5){left:90%;transform:rotate(-14deg)}
+
+/* VAREL */
+
+.varel{
+  background:
+    radial-gradient(
+      circle at 50% 43%,
+      rgba(157,130,232,.2),
+      transparent 30%
+    ),
+    #06080d;
+}
+
+.varel-wing{
+  position:absolute;
+  top:47%;
+  width:180px;
+  height:360px;
+  border:1px solid rgba(157,130,232,.55);
+  background:
+    repeating-linear-gradient(
+      65deg,
+      transparent 0 17px,
+      rgba(157,130,232,.1) 18px 19px
+    );
+  clip-path:polygon(
+    50% 0,
+    100% 15%,
+    75% 100%,
+    50% 72%,
+    25% 100%,
+    0 15%
+  );
+  transform:translateY(-50%);
+}
+
+.varel-wing.left{
+  left:0;
+  transform:translateY(-50%) rotate(9deg);
+}
+
+.varel-wing.right{
+  right:0;
+  transform:translateY(-50%) rotate(-9deg);
+}
+
+.varel-core{
+  position:absolute;
+  left:50%;
+  top:45%;
+  width:70px;
+  height:320px;
+  transform:translate(-50%,-50%);
+  border:1px solid #6d5ca7;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(157,130,232,.12),
+      transparent
+    );
+  clip-path:polygon(
+    50% 0,
+    78% 17%,
+    100% 48%,
+    74% 100%,
+    26% 100%,
+    0 48%,
+    22% 17%
+  );
+}
+
+.varel-core:after{
+  content:"";
+  position:absolute;
+  width:8px;
+  height:180px;
+  left:50%;
+  top:70px;
+  transform:translateX(-50%);
+  background:linear-gradient(
+    var(--violet),
+    transparent
+  );
+  box-shadow:0 0 25px rgba(157,130,232,.5);
+}
+
+/* ORREN */
+
+.orren{
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(103,200,231,.16),
+      transparent 35%
+    ),
+    #050b0d;
+}
+
+.orren-cloak{
+  position:absolute;
+  left:50%;
+  top:45%;
+  width:190px;
+  height:390px;
+  transform:translate(-50%,-50%);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 14px,
+      rgba(103,200,231,.06) 15px 16px
+    );
+  border-left:1px solid #3d6972;
+  border-right:1px solid #3d6972;
+  clip-path:polygon(
+    32% 0,
+    68% 0,
+    100% 30%,
+    83% 100%,
+    17% 100%,
+    0 30%
+  );
+}
+
+.orren-staff{
+  position:absolute;
+  left:50%;
+  top:18%;
+  width:2px;
+  height:430px;
+  background:
+    linear-gradient(
+      var(--blue),
+      #213c42,
+      transparent
+    );
+  box-shadow:0 0 12px rgba(103,200,231,.3);
+}
+
+.orren-orb{
+  position:absolute;
+  left:50%;
+  top:16%;
+  width:32px;
+  height:32px;
+  transform:translateX(-50%);
+  border:1px solid var(--blue);
+  border-radius:50%;
+  box-shadow:
+    0 0 15px rgba(103,200,231,.5),
+    inset 0 0 12px rgba(103,200,231,.2);
+}
+
+/* NYRA */
+
+.nyra{
+  background:
+    radial-gradient(
+      ellipse at 50% 53%,
+      rgba(223,140,189,.17),
+      transparent 33%
+    ),
+    #0b060a;
+}
+
+.nyra-hair{
+  position:absolute;
+  left:50%;
+  top:25%;
+  width:235px;
+  height:400px;
+  transform:translateX(-50%);
+  border-left:1px solid rgba(223,140,189,.45);
+  border-right:1px solid rgba(223,140,189,.45);
+  border-radius:50%;
+  box-shadow:
+    -35px 30px 0 -34px var(--rose),
+    35px 30px 0 -34px var(--rose);
+}
+
+.nyra-spine{
+  position:absolute;
+  left:50%;
+  top:34%;
+  width:31px;
+  height:350px;
+  transform:translateX(-50%);
+  border:1px solid rgba(223,140,189,.45);
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(223,140,189,.12),
+      transparent
+    );
+}
+
+.nyra-spine:before,
+.nyra-spine:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  width:110px;
+  height:1px;
+  background:rgba(223,140,189,.35);
+}
+
+.nyra-spine:before{
+  top:32%;
+  transform:translateX(-50%) rotate(14deg);
+}
+
+.nyra-spine:after{
+  top:60%;
+  transform:translateX(-50%) rotate(-14deg);
+}
+
+/* FOREST */
+
+.forest{
+  width:100%;
+  height:570px;
+  margin-top:50px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(
+      circle at 50% 55%,
+      rgba(114,245,209,.12),
+      transparent 30%
+    ),
+    #040b09;
+}
+
+.root{
+  position:absolute;
+  bottom:-30px;
+  left:50%;
+  width:2px;
+  height:550px;
+  background:
+    linear-gradient(
+      transparent,
+      rgba(114,245,209,.4)
+    );
+  transform-origin:bottom;
+}
+
+.root:nth-child(1){transform:rotate(-32deg);height:470px}
+.root:nth-child(2){transform:rotate(-19deg);height:560px}
+.root:nth-child(3){transform:rotate(-7deg);height:510px}
+.root:nth-child(4){transform:rotate(7deg);height:520px}
+.root:nth-child(5){transform:rotate(19deg);height:560px}
+.root:nth-child(6){transform:rotate(32deg);height:450px}
+
+.node{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 20px 5px rgba(114,245,209,.3);
+  animation:glow 4s infinite ease-in-out;
+}
+
+.n1{left:17%;top:66%}
+.n2{left:30%;top:39%;animation-delay:.7s}
+.n3{left:49%;top:18%;animation-delay:1.3s}
+.n4{left:66%;top:43%;animation-delay:2s}
+.n5{left:82%;top:69%;animation-delay:2.7s}
+
+@keyframes glow{
+  0%,100%{opacity:.35}
+  50%{opacity:1}
+}
+
+.forest-center{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  text-align:center;
+}
+
+.forest-center h2{
+  font-size:31px;
+}
+
+.forest-center p{
+  color:#71857c;
+  font-size:8px;
+  line-height:2;
+}
+
+/* END */
+
+.final{
+  min-height:100svh;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 22px;
+}
+
+.final-ring{
+  position:absolute;
+  width:110vw;
+  height:110vw;
+  border:1px solid rgba(114,245,209,.13);
+  border-radius:50%;
+  animation:pulse 8s infinite;
+}
+
+.final-ring:before,
+.final-ring:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(157,130,232,.13);
+  border-radius:50%;
+}
+
+.final-ring:before{
+  inset:15%;
+}
+
+.final-ring:after{
+  inset:32%;
+  border-color:rgba(223,140,189,.13);
+}
+
+@keyframes pulse{
+  0%,100%{
+    transform:scale(.94);
+    opacity:.5;
+  }
+  50%{
+    transform:scale(1.05);
+    opacity:1;
+  }
+}
+
+.final-content{
+  position:relative;
+  z-index:3;
+}
+
+.final-content h2{
+  font-size:clamp(34px,10vw,54px);
+}
+
+.final-content p{
+  color:#71857c;
+  font-size:9px;
+  line-height:2;
+}
+
+.awaken{
+  margin-top:30px;
+  padding:15px 22px;
+  background:#05100e;
+  border:1px solid #355f52;
+  color:var(--green);
+  font:8px "IBM Plex Mono";
+  letter-spacing:3px;
+}
+
+#whisper{
+  min-height:18px;
+  margin-top:25px;
+  color:var(--green);
+  font-size:8px;
+  letter-spacing:1px;
+  line-height:1.8;
+}
+
+footer{
+  padding:45px 20px 90px;
+  border-top:1px solid var(--line);
+  color:#40574e;
+  text-align:center;
+  font-size:7px;
+  letter-spacing:3px;
+}
+
+/* PHONE ONLY */
+
+@media(min-width:541px){
+
+  body{
+    background:#000;
+  }
+
+  #app{
+    box-shadow:
+      0 0 100px rgba(114,245,209,.05);
+    border-left:1px solid #10241f;
+    border-right:1px solid #10241f;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <div class="app-top">
+    <div class="app-logo">vespera</div>
+    <div class="app-status">● alive</div>
+  </div>
+
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="stars"></div>
+      <div class="orbit"></div>
+      <div class="orbit"></div>
+      <div class="orbit"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          LIVING ARCHIVE
+        </div>
+
+        <h1>
+          the<br>
+          living<br>
+          archive
+        </h1>
+
+        <p class="hero-copy">
+          four travelers entered a luminous forest.
+          something beneath the roots recognized them.
+        </p>
+
+        <button
+          class="enter"
+          onclick="goTo('characters')"
+        >
+          BEGIN
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <section class="section" id="characters">
+
+      <div class="section-index">
+        01 // THE TRAVELERS
+      </div>
+
+      <h2>
+        they arrived
+        <br>
+        together.
+      </h2>
+
+      <p class="intro">
+        Four silhouettes beneath an impossible canopy.
+        None of them carry the same kind of light.
+      </p>
+
+
+      <div class="character-list">
+
+
+        <article class="character selene">
+
+          <div class="character-name">
+            selene vaur
+          </div>
+
+          <div class="character-role">
+            THE VESSEL
+          </div>
+
+          <div class="ribbons">
+            <div class="ribbon"></div>
+            <div class="ribbon"></div>
+            <div class="ribbon"></div>
+            <div class="ribbon"></div>
+            <div class="ribbon"></div>
+          </div>
+
+          <div class="selene-body"></div>
+
+          <div class="character-copy">
+            <strong>selene</strong> wears a mantle of translucent
+            fiber that moves when nothing else does.
+            Pale luminous strands trail from her silhouette
+            into the forest floor.
+            <br><br>
+            She never explains where they came from.
+          </div>
+
+        </article>
+
+
+        <article class="character varel">
+
+          <div class="character-name">
+            varel nox
+          </div>
+
+          <div class="character-role">
+            THE EXILE
+          </div>
+
+          <div class="varel-wing left"></div>
+          <div class="varel-wing right"></div>
+          <div class="varel-core"></div>
+
+          <div class="character-copy">
+            <strong>varel</strong> carries enormous folded
+            membranes beneath a dark ceremonial coat.
+            Violet light appears between the layers whenever
+            something unseen passes nearby.
+            <br><br>
+            He refuses to unfold them.
+          </div>
+
+        </article>
+
+
+        <article class="character orren">
+
+          <div class="character-name">
+            orren cael
+          </div>
+
+          <div class="character-role">
+            THE WARDEN
+          </div>
+
+          <div class="orren-cloak"></div>
+          <div class="orren-staff"></div>
+          <div class="orren-orb"></div>
+
+          <div class="character-copy">
+            <strong>orren</strong> carries a living instrument
+            grown around a mineral spine.
+            Its light changes whenever one of the others
+            approaches something beneath the roots.
+            <br><br>
+            He follows the sound.
+          </div>
+
+        </article>
+
+
+        <article class="character nyra">
+
+          <div class="character-name">
+            nyra elith
+          </div>
+
+          <div class="character-role">
+            THE DREAMER
+          </div>
+
+          <div class="nyra-hair"></div>
+          <div class="nyra-spine"></div>
+
+          <div class="character-copy">
+            <strong>nyra</strong> moves beneath a veil of
+            rose-colored filament.
+            Small luminous structures grow along her back
+            whenever she sleeps.
+            <br><br>
+            She dreams of a fifth figure.
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <section class="section" id="forest">
+
+      <div class="section-index">
+        02 // THE FOREST
+      </div>
+
+      <h2>
+        something
+        <br>
+        followed.
+      </h2>
+
+      <p class="intro">
+        At first they believed the lights belonged to
+        the plants. Then the lights began moving between them.
+      </p>
+
+
+      <div class="forest">
+
+        <div class="root"></div>
+        <div class="root"></div>
+        <div class="root"></div>
+        <div class="root"></div>
+        <div class="root"></div>
+        <div class="root"></div>
+
+        <div class="node n1"></div>
+        <div class="node n2"></div>
+        <div class="node n3"></div>
+        <div class="node n4"></div>
+        <div class="node n5"></div>
+
+        <div class="forest-center">
+
+          <h2>
+            the forest
+            <br>
+            is watching
+          </h2>
+
+          <p>
+            not with eyes.<br>
+            not with language.<br>
+            not with anything human.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="final" id="final">
+
+      <div class="final-ring"></div>
+
+      <div class="final-content">
+
+        <div class="section-index">
+          03 // THE FOURTH VOICE
+        </div>
+
+        <h2>
+          one of them
+          <br>
+          is not alone.
+        </h2>
+
+        <p>
+          The luminous roots have begun growing toward Selene.
+          Varel hears something beneath the ground.
+          Orren's instrument will not stop vibrating.
+          Nyra keeps dreaming of someone standing between them.
+        </p>
+
+        <button class="awaken" id="awaken">
+          LISTEN
+        </button>
+
+        <div id="whisper"></div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <nav class="app-bottom">
+
+    <button
+      class="nav-button active"
+      data-target="home"
+      onclick="goTo('home')"
+    >
+      HOME
+    </button>
+
+    <button
+      class="nav-button"
+      data-target="characters"
+      onclick="goTo('characters')"
+    >
+      THEM
+    </button>
+
+    <button
+      class="nav-button"
+      data-target="forest"
+      onclick="goTo('forest')"
+    >
+      FOREST
+    </button>
+
+    <button
+      class="nav-button"
+      data-target="final"
+      onclick="goTo('final')"
+    >
+      LISTEN
+    </button>
+
+  </nav>
+
+</div>
+
+
+<script>
+
+function goTo(id){
+
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+}
+
+const navButtons =
+  document.querySelectorAll(".nav-button");
+
+const sections =
+  document.querySelectorAll(
+    "#home,#characters,#forest,#final"
+  );
+
+const observer =
+  new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+          navButtons.forEach(button => {
+
+            button.classList.toggle(
+              "active",
+              button.dataset.target === entry.target.id
+            );
+
+          });
+
+        }
+
+      });
+
+    },
+    {
+      threshold:.45
+    }
+  );
+
+sections.forEach(section => observer.observe(section));
+
+
+const whispers = [
+  "selene heard it first.",
+  "varel turned toward the roots.",
+  "orren's instrument is vibrating.",
+  "nyra has stopped dreaming.",
+  "something has entered the circle.",
+  "there are five shadows now.",
+  "the lights are moving.",
+  "do not look for the fifth figure.",
+  "it is already standing among them."
+];
+
+let whisperIndex = 0;
+
+document
+  .getElementById("awaken")
+  .addEventListener("click",function(){
+
+    const output =
+      document.getElementById("whisper");
+
+    output.style.opacity="0";
+
+    setTimeout(() => {
+
+      output.textContent =
+        whispers[
+          whisperIndex % whispers.length
+        ];
+
+      output.style.transition =
+        "opacity 1.2s";
+
+      output.style.opacity="1";
+
+      whisperIndex++;
+
+    },300);
+
+});
+
+
+const nodes =
+  document.querySelectorAll(".node");
+
+setInterval(() => {
+
+  nodes.forEach(node => {
+
+    node.style.transform =
+      "translate(" +
+      (Math.random()*8-4) +
+      "px," +
+      (Math.random()*8-4) +
+      "px)";
+
+  });
+
+},2200);
+
+</script>
+
+</body>
+</html>
